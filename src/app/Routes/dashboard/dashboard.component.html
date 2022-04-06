@@ -1,0 +1,579 @@
+<main class="profile-page">
+  <section class="section-profile-cover section-shaped">
+    <!-- Circles background -->
+    <div class="shape shape-default">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="card card-profile shadow mt--300">
+        <div class="px-4">
+          <div class="row justify-content-center">
+            <div class="col-lg-3 order-lg-2 mb-5">
+              <div class="card-profile-image">
+                <a href="javascript:void(0)">
+                  <img src="../../../assets/img/theme/nsm.svg" class="" />
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-4 order-lg-3 text-lg-right align-self-lg-center">
+              <div class="card-profile-actions py-4 mt-lg-0">
+                <!-- <span class="clearfix">ON</span>
+                <label class="custom-toggle">
+                  <input type="checkbox" checked (changed)="checked = $event" />
+                  <span class="custom-toggle-slider rounded-circle"></span>
+                </label> -->
+              </div>
+            </div>
+            <div class="col-lg-4 order-lg-1">
+              <div class="card-profile-stats d-flex justify-content-center">
+                <div>
+                  <span class="heading">0</span>
+                  <span class="description">Total</span>
+                </div>
+                <div>
+                  <span class="heading">0</span>
+                  <span class="description">Online</span>
+                </div>
+                <div>
+                  <span class="heading">0</span>
+                  <span class="description">Offline</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-5">
+            <h3>Smart Power Meter</h3>
+          </div>
+          <div class="mt-5 py-5 border-top text-center">
+            <!-- <div class="row justify-content-center">
+              <div class="col-lg-9">
+                <p>
+                  An artist of considerable range, Ryan — the name taken by
+                  Melbourne-raised, Brooklyn-based Nick Murphy — writes,
+                  performs and records all of his own music, giving it a warm,
+                  intimate feel with a solid groove structure. An artist of
+                  considerable range.
+                </p>
+                <a href="javascript:void(0)">Show more</a>
+              </div>
+            </div> -->
+            <div class="container">
+              <!-- Inputs -->
+              <!-- <div class="row"> -->
+              <!-- <div class="col-lg-4 col-sm-6">
+                  <form
+                    class="form-group"
+                    [ngClass]="{ focused: focus === true }"
+                    [formGroup]="imeiForm"
+                  >
+                    <div class="input-group mb-4">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text"
+                          ><i class="ni ni-zoom-split-in"></i
+                        ></span>
+                      </div>
+                      <input
+                        class="form-control"
+                        placeholder="Enter Imei Number"
+                        type="text"
+                        (focus)="focus = true"
+                        (blur)="focus = false"
+                        formControlName="imei"
+                      />
+                    </div>
+                  </form>
+                </div> -->
+
+              <!-- <div class="col-lg-4 col-sm-6">
+                  <div class="form-group">
+                    <input
+                      type="text"
+                      placeholder="Enter Units e.g 0.01"
+                      class="form-control is-valid"
+                      formControlName="units"
+                      *ngIf="this.loadUnits"
+                    />
+                  </div>
+                </div> -->
+              <!-- </div> -->
+
+              <div class="row justify-content-center">
+                <div class="col-lg-12">
+                  <div class="mb-3 mt-1">
+                    <small class="text-uppercase font-weight-bold lead"
+                      >Features</small
+                    >
+                  </div>
+                </div>
+                <div class="col-md-3 col-lg-3 col-sm-6 mb-5">
+                  <button
+                    class="btn btn-1 btn-outline-info"
+                    (click)="open(classic1, 'modal_mini', 'sm')"
+                  >
+                    Turn on or off
+                  </button>
+                  <ng-template #classic1 let-c="close" let-d="dismiss">
+                    <div class="modal-content">
+                      <div class="modal-body p-0">
+                        <div class="card bg-secondary shadow border-0">
+                          <div class="card-body px-lg-5 py-lg-5">
+                            <div class="text-center text-muted mb-4">
+                              <small class="lead">Turn Meter ON or OFF</small>
+                            </div>
+                            <form role="form" [formGroup]="turnOnorOffForm">
+                              <div
+                                class="form-group mb-3"
+                                [ngClass]="{ focused: focus === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-email-83"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Enter Meter Imei"
+                                    type="text"
+                                    (focus)="focus = true"
+                                    (blur)="focus = false"
+                                    formControlName="imei"
+                                    required
+                                  />
+                                  <div
+                                    *ngIf="submitted && f.imei.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="f.imei.errors.required">
+                                      Imei is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div
+                                class="form-group"
+                                [ngClass]="{ focused: focus1 === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-lock-circle-open"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Command eg on or off"
+                                    type="text"
+                                    (focus)="focus1 = false"
+                                    (blur)="focus1 = true"
+                                    formControlName="status"
+                                    required
+                                  />
+                                  <div
+                                    *ngIf="submitted && f.status.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="f.status.errors.required">
+                                      Status is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- <div
+                                class="custom-control custom-control-alternative custom-checkbox"
+                              >
+                                <input
+                                  class="custom-control-input"
+                                  id=" customCheckLogin"
+                                  type="checkbox"
+                                />
+                                <label
+                                  class="custom-control-label"
+                                  for=" customCheckLogin"
+                                >
+                                  <span>Remember me</span>
+                                </label>
+                              </div> -->
+                              <div class="text-center">
+                                <button
+                                  type="submit"
+                                  class="btn btn-primary my-4"
+                                  (click)="powerOnOffMeter()"
+                                  [disabled]="loading"
+                                >
+                                  Submit
+                                </button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </div>
+                <div class="col-md-3 col-lg-3 mb-5">
+                  <button
+                    class="btn btn-block btn-1 btn-outline-info"
+                    (click)="open(classic2, 'modal_mini', 'sm')"
+                  >
+                    Change Mode
+                  </button>
+                  <ng-template #classic2 let-c="close" let-d="dismiss">
+                    <div class="modal-content">
+                      <div class="modal-body p-0">
+                        <div class="card bg-secondary shadow border-0">
+                          <div class="card-body px-lg-5 py-lg-5">
+                            <div class="text-center text-muted mb-4">
+                              <small class="lead">change Meter Mode</small>
+                            </div>
+                            <form
+                              role="form"
+                              [formGroup]="changeModeForm"
+                              (ngSubmit)="changeMode()"
+                            >
+                              <div
+                                class="form-group mb-3"
+                                [ngClass]="{ focused: focus === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-email-83"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Enter Meter Imei"
+                                    type="text"
+                                    (focus)="focus = true"
+                                    (blur)="focus = false"
+                                    formControlName="imei"
+                                    required
+                                  />
+                                  <div
+                                    *ngIf="submitted && h.imei.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="h.imei.errors.required">
+                                      Imei is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div
+                                class="form-group"
+                                [ngClass]="{ focused: focus1 === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-lock-circle-open"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Command eg prepaid or postpaid"
+                                    type="text"
+                                    (focus)="focus1 = false"
+                                    (blur)="focus1 = true"
+                                    formControlName="mode"
+                                    required
+                                  />
+                                  <div
+                                    *ngIf="submitted && h.mode.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="h.mode.errors.required">
+                                      Meter mode is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- <div
+                                class="custom-control custom-control-alternative custom-checkbox"
+                              >
+                                <input
+                                  class="custom-control-input"
+                                  id=" customCheckLogin"
+                                  type="checkbox"
+                                />
+                                <label
+                                  class="custom-control-label"
+                                  for=" customCheckLogin"
+                                >
+                                  <span>Remember me</span>
+                                </label>
+                              </div> -->
+                              <div class="text-center">
+                                <button
+                                  type="submit"
+                                  class="btn btn-primary my-4"
+                                  [disabled]="loading"
+                                >
+                                  Submit
+                                </button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </div>
+                <div class="col-md-3 col-lg-3 mb-5">
+                  <button
+                    class="btn btn-block btn-1 btn-outline-info"
+                    (click)="open(classic3, 'modal_mini', 'sm')"
+                  >
+                    Recharge Meter
+                  </button>
+                  <ng-template #classic3 let-c="close" let-d="dismiss">
+                    <div class="modal-content">
+                      <div class="modal-body p-0">
+                        <div class="card bg-secondary shadow border-0">
+                          <div class="card-body px-lg-5 py-lg-5">
+                            <div class="text-center text-muted mb-4">
+                              <small class="lead">Recharge Meter</small>
+                            </div>
+                            <form
+                              role="form"
+                              [formGroup]="rechargeForm"
+                              (ngSubmit)="rechargeMeter()"
+                            >
+                              <div
+                                class="form-group mb-3"
+                                [ngClass]="{ focused: focus === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-email-83"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Enter Meter Imei"
+                                    type="text"
+                                    (focus)="focus = true"
+                                    (blur)="focus = false"
+                                    formControlName="imei"
+                                    required
+                                  />
+                                  <div
+                                    *ngIf="submitted && g.imei.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="g.imei.errors.required">
+                                      Imei is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div
+                                class="form-group"
+                                [ngClass]="{ focused: focus1 === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-lock-circle-open"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Amount eg 1 "
+                                    type="text"
+                                    (focus)="focus1 = false"
+                                    (blur)="focus1 = true"
+                                    formControlName="amount"
+                                  />
+                                  <div
+                                    *ngIf="submitted && g.amount.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="g.amount.errors.required">
+                                      Amount is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- <div
+                                class="custom-control custom-control-alternative custom-checkbox"
+                              >
+                                <input
+                                  class="custom-control-input"
+                                  id=" customCheckLogin"
+                                  type="checkbox"
+                                />
+                                <label
+                                  class="custom-control-label"
+                                  for=" customCheckLogin"
+                                >
+                                  <span>Remember me</span>
+                                </label>
+                              </div> -->
+                              <div class="text-center">
+                                <button
+                                  type="submit"
+                                  class="btn btn-primary my-4"
+                                  [disabled]="loading"
+                                >
+                                  Submit
+                                </button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </div>
+                <div class="col-md-3 col-lg-3 mb-5">
+                  <button
+                    class="btn btn-block btn-1 btn-outline-info"
+                    (click)="open(classic4, 'modal_mini', 'sm')"
+                  >
+                    Get Meter Balance
+                  </button>
+                  <ng-template #classic4 let-c="close" let-d="dismiss">
+                    <div class="modal-content">
+                      <div class="modal-body p-0">
+                        <div class="card bg-secondary shadow border-0">
+                          <div class="card-body px-lg-5 py-lg-5">
+                            <div class="text-center text-muted mb-4">
+                              <small class="lead">Get Meter Balance</small>
+                            </div>
+                            <form
+                              role="form"
+                              [formGroup]="getBalanceForm"
+                              (ngSubmit)="getMeterBalance()"
+                            >
+                              <div
+                                class="form-group mb-3"
+                                [ngClass]="{ focused: focus === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-email-83"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Enter Meter Imei"
+                                    type="text"
+                                    (focus)="focus = true"
+                                    (blur)="focus = false"
+                                    formControlName="imei"
+                                    required
+                                  />
+                                  <div
+                                    *ngIf="submitted && i.imei.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="i.imei.errors.required">
+                                      Imei is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div
+                                class="form-group"
+                                [ngClass]="{ focused: focus1 === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-lock-circle-open"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Command eg prepaid or postpaid"
+                                    type="text"
+                                    (focus)="focus1 = false"
+                                    (blur)="focus1 = true"
+                                    formControlName="mode"
+                                  />
+                                  <div
+                                    *ngIf="submitted && i.mode.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="i.mode.errors.required">
+                                      Mode is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- <div
+                                class="custom-control custom-control-alternative custom-checkbox"
+                              >
+                                <input
+                                  class="custom-control-input"
+                                  id=" customCheckLogin"
+                                  type="checkbox"
+                                />
+                                <label
+                                  class="custom-control-label"
+                                  for=" customCheckLogin"
+                                >
+                                  <span>Remember me</span>
+                                </label>
+                              </div> -->
+                              <div class="text-center">
+                                <button
+                                  type="submit"
+                                  class="btn btn-primary my-4"
+                                  [disabled]="loading"
+                                >
+                                  Submit
+                                </button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<ul *ngFor="let detail of this.meterData">
+  <li>
+    {{ detail.createdAt | date: "medium" }}
+  </li>
+  <li>
+    {{ detail.topic }}
+  </li>
+  <li>{{ detail.data }}</li>
+</ul>
