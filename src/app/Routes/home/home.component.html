@@ -54,7 +54,7 @@
                 <ng-template ngbSlide>
                   <img
                     class="img-fluid"
-                    src="../../../assets/img/theme/Hardware-Manufacturing-1.jpg"
+                    src="../../../assets/img/theme/IOT-41.jpg"
                     alt="First slide"
                   />
                 </ng-template>
@@ -79,7 +79,7 @@
       </div>
     </section>
   </div>
-  <section class="section section-lg section-nucleo-icons pb-250">
+  <section class="section section-lg section-nucleo-icons">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-8 text-center mb-5">
@@ -312,6 +312,70 @@
       </div>
     </div>
   </section> -->
+  <div class="position-relative">
+    <section class="section section-shaped">
+      <div class="shape shape-default">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="container py-md mt-5">
+        <div class="row justify-content-between align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1 class="display-3 text-green">
+              Buy the Niot Smart Power Meter Today!
+              <!-- <span>NIOT Smart Meters</span> -->
+            </h1>
+
+            <p class="lead text-white" style="font-size: medium">
+              Custom build to your needs
+            </p>
+            <a
+              href="https://shop.numeraliot.com/"
+              target="_blank"
+              class="btn btn-outline-primary mb-3 mb-sm-0"
+            >
+              <span class="btn-inner--icon">
+                <i class="fa fa-shopping-bag mr-2"></i>
+              </span>
+              <span class="nav-link-inner--text">Buy Now</span>
+            </a>
+
+            <!-- <a href="https://www.numeraliot.com/" class="btn btn-white mt-4"
+              >Learn More</a
+            > -->
+          </div>
+          <div class="col-lg-6">
+            <div class="rounded shadow-lg overflow-hidden">
+              <ngb-carousel>
+                <ng-template ngbSlide>
+                  <img
+                    class="img-fluid"
+                    src="../../../assets/img/theme/nsmPower/sample-1.png"
+                    alt="First slide"
+                  />
+                </ng-template>
+                <!-- <ng-template ngbSlide>
+                  <img
+                    class="img-fluid"
+                    src="../../../assets/img/theme/IOT-53.svg"
+                    alt="Second slide"
+                  />
+                </ng-template> -->
+                <!-- <ng-template ngbSlide>
+                  <img
+                    class="img-fluid"
+                    src="../../../assets/img/theme/IOT-66.jpg"
+                    alt="Second slide"
+                  />
+                </ng-template> -->
+              </ngb-carousel>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
   <section class="section pb-100 bg-secondary">
     <div class="container">
       <div class="row row-grid align-items-center">
@@ -438,7 +502,7 @@
     </div>
   </section> -->
   <section class="section section-lg" style="background-color: #28323e">
-    <div class="container pt-lg pb-200">
+    <div class="container pt-lg pb-150">
       <div class="row text-center justify-content-center">
         <div class="col-lg-10">
           <h2 class="display-3 text-success font-weight-bold mt-1">
@@ -466,8 +530,8 @@
             Manufacturing platform
           </h3>
           <p class="text-white mt-3">
-            Some quick example text to build on the card title and make up the
-            bulk of the card's content.
+            We are a design and manufacturing company which specializes in the
+            research, development and production of smart electronic devices.
           </p>
         </div>
         <div class="col-lg-4">
@@ -479,8 +543,8 @@
 
           <h3 class="h4 text-success font-weight-bold mt-3">Building Tools</h3>
           <p class="text-white mt-3">
-            Some quick example text to build on the card title and make up the
-            bulk of the card's content.
+            Get some hands on experience working and interacting with our tools
+            and great talent from all over the country
           </p>
         </div>
         <div class="col-lg-4">
@@ -494,8 +558,9 @@
           </h3>
 
           <p class="text-white mt-3">
-            Some quick example text to build on the card title and make up the
-            bulk of the card's content.
+            We have state of the art testing environment which is critical
+            during software and hardware development where both the hardware and
+            software undergoe a series of experimental uses.
           </p>
         </div>
       </div>
@@ -516,97 +581,73 @@
                   test our smart meters with a vission to build your business
                 </p>
                 <div class="btn-wrapper">
-                  <a
-                    href="https://www.creative-tim.com/product/argon-design-system-angular?ref=adsa-versions-section"
-                    class="btn btn-primary mb-3 mb-sm-0"
+                  <!-- <a href="#" class="btn btn-primary mb-3 mb-sm-0"
                     >Enroll Today</a
+                  > -->
+                  <button
+                    class="btn btn-outline-primary mb-3 mb-sm-0"
+                    (click)="open(classic1, 'modal_mini', 'sm')"
                   >
+                    Enroll Today !
+                  </button>
+                  <ng-template #classic1 let-c="close" let-d="dismiss">
+                    <div class="modal-content">
+                      <div class="modal-body p-0">
+                        <div class="card bg-secondary shadow border-0">
+                          <div class="card-body px-lg-5 py-lg-5">
+                            <div class="text-center text-muted mb-4">
+                              <small class="lead">Enroll Today </small>
+                            </div>
+                            <form role="form" [formGroup]="enrollForm">
+                              <div
+                                class="form-group mb-3"
+                                [ngClass]="{ focused: focus === true }"
+                              >
+                                <div
+                                  class="input-group input-group-alternative"
+                                >
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text"
+                                      ><i class="ni ni-email-83"></i
+                                    ></span>
+                                  </div>
+                                  <input
+                                    class="form-control"
+                                    placeholder="Enter Email"
+                                    type="email"
+                                    (focus)="focus = true"
+                                    (blur)="focus = false"
+                                    formControlName="email"
+                                    required
+                                  />
+                                  <div
+                                    *ngIf="submitted && f.email.errors"
+                                    class="invalid-feedback"
+                                  >
+                                    <div *ngIf="f.email.errors.required">
+                                      Email is required
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="text-center">
+                                <button
+                                  type="submit"
+                                  class="btn btn-primary my-4"
+                                  (click)="enrollSubmit()"
+                                  [disabled]="loading"
+                                >
+                                  Submit
+                                </button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
                 </div>
-                <!-- <div class="text-center">
-                  <h4 class="display-4 mb-5 mt-5">
-                    Available on these technologies
-                  </h4>
-                  <div class="row justify-content-center">
-                    <div class="col-lg-2 col-4">
-                      <a
-                        href="https://www.creative-tim.com/product/argon-design-system?ref=adsa-versions-section"
-                        target="_blank"
-                        placement="top"
-                        ngbTooltip="Bootstrap 4 - Most popular front-end component library"
-                      >
-                        <img
-                          src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/bootstrap.jpg"
-                          class="img-fluid"
-                        />
-                      </a>
-                    </div>
-                    <div class="col-lg-2 col-4">
-                      <a
-                        href="https://www.creative-tim.com/product/argon-design-system-angular?ref=adsa-versions-section"
-                        target="_blank"
-                        placement="top"
-                        ngbTooltip="Angular - One framework. Mobile &amp; desktop"
-                      >
-                        <img
-                          src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/angular.jpg"
-                          class="img-fluid"
-                        />
-                      </a>
-                    </div>
-                    <div class="col-lg-2 col-4">
-                      <a
-                        href="https://www.creative-tim.com/product/vue-argon-design-system?ref=adsa-versions-section"
-                        target="_blank"
-                        placement="top"
-                        ngbTooltip="Vue.js - The progressive javascript framework"
-                      >
-                        <img
-                          src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/vue.jpg"
-                          class="img-fluid"
-                        />
-                      </a>
-                    </div>
-                    <div class="col-lg-2 col-4">
-                      <a
-                        href="https://www.creative-tim.com/product/argon-design-system-angular?ref=adsa-versions-section"
-                        target="_blank"
-                        placement="top"
-                        ngbTooltip="Sketch - Digital design toolkit"
-                      >
-                        <img
-                          src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/sketch.jpg"
-                          class="img-fluid"
-                        />
-                      </a>
-                    </div>
-                    <div class="col-lg-2 col-4">
-                      <a
-                        href="https://www.creative-tim.com/product/argon-design-system-angular?ref=adsa-versions-section"
-                        target="_blank"
-                        placement="top"
-                        ngbTooltip="Adobe Photoshop - Software for digital images manipulation"
-                      >
-                        <img
-                          src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/ps.jpg"
-                          class="img-fluid"
-                        />
-                      </a>
-                    </div>
-                    <div class="col-lg-2 col-4">
-                      <a
-                        href="https://reactjs.org/?ref=creative-tim"
-                        target="_blank"
-                        placement="top"
-                        ngbTooltip="[Coming Soon] React - A JavaScript library for building user interfaces"
-                      >
-                        <img
-                          src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/react.jpg"
-                          class="img-fluid opacity-3"
-                        />
-                      </a>
-                    </div>
-                  </div>
-                </div> -->
               </div>
             </div>
           </div>
@@ -619,90 +660,59 @@
       <div class="row row-grid justify-content-center">
         <div class="col-lg-8 text-center">
           <h2 class="display-3">Meet our Partners</h2>
-          <!-- <p class="lead">
-            Cause if you do, it can be yours for FREE. Hit the button below to
-            navigate to Creative Tim where you can find the Design System in
-            Angular. Start a new project or give an old Angular project a new
-            look!
-          </p> -->
+          <p class="lead"></p>
 
           <div class="text-center">
             <div class="row justify-content-center">
-              <div class="col-lg-2 col-4">
+              <div class="col-lg-2 col-3 mt-5">
                 <a
-                  href="https://www.creative-tim.com/product/argon-design-system?ref=adsa-versions-section"
+                  href="https://www.kplc.co.ke/"
                   target="_blank"
                   placement="top"
-                  ngbTooltip="Bootstrap 4 - Most popular front-end component library"
+                  ngbTooltip="KPLC"
                 >
                   <img
-                    src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/bootstrap1.jpg"
+                    src="../../../assets/img/partners/kplc.png"
                     class="img-fluid"
                   />
                 </a>
               </div>
-              <div class="col-lg-2 col-4">
+              <div class="col-lg-2 col-3 mt-5">
                 <a
-                  href="https://www.creative-tim.com/product/argon-design-system-angular?ref=adsa-versions-section"
+                  href="https://www.safaricom.co.ke/personal/"
                   target="_blank"
                   placement="top"
-                  ngbTooltip="Angular - One framework. Mobile &amp; desktop"
+                  ngbTooltip="safaricom"
                 >
                   <img
-                    src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/angular1.jpg"
+                    src="../../../assets/img/partners/safaricom.png"
                     class="img-fluid"
                   />
                 </a>
               </div>
-              <div class="col-lg-2 col-4">
+              <div class="col-lg-2 col-3 mt-5">
                 <a
-                  href="https://www.creative-tim.com/product/vue-argon-design-system?ref=adsa-versions-section"
+                  href="https://tanesco.co.tz/"
                   target="_blank"
                   placement="top"
-                  ngbTooltip="Vue.js - The progressive javascript framework"
+                  ngbTooltip="Tenesco"
                 >
                   <img
-                    src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/vue1.jpg"
+                    src="../../../assets/img/partners/tenesco-removebg-preview.png"
                     class="img-fluid"
                   />
                 </a>
               </div>
-              <div class="col-lg-2 col-4">
+              <div class="col-lg-2 col-3 mt-5">
                 <a
-                  href="https://www.creative-tim.com/product/argon-design-system-angular?ref=adsa-versions-section"
+                  href="https://ke.ncbagroup.com/"
                   target="_blank"
                   placement="top"
-                  ngbTooltip="Sketch - Digital design toolkit"
+                  ngbTooltip="Tenesco"
                 >
                   <img
-                    src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/sketch1.jpg"
+                    src="../../../assets/img/partners/ncba.png"
                     class="img-fluid"
-                  />
-                </a>
-              </div>
-              <div class="col-lg-2 col-4">
-                <a
-                  href="https://www.creative-tim.com/product/argon-design-system-angular?ref=adsa-versions-section"
-                  target="_blank"
-                  placement="top"
-                  ngbTooltip="Adobe Photoshop - Software for digital images manipulation"
-                >
-                  <img
-                    src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/ps1.jpg"
-                    class="img-fluid"
-                  />
-                </a>
-              </div>
-              <div class="col-lg-2 col-4">
-                <a
-                  href="https://reactjs.org/?ref=creative-tim"
-                  target="_blank"
-                  placement="top"
-                  ngbTooltip="[Coming Soon] React - A JavaScript library for building user interfaces"
-                >
-                  <img
-                    src="https://s3.amazonaws.com/creativetim_bucket/tim_static_images/presentation-page/react1.jpg"
-                    class="img-fluid opacity-3"
                   />
                 </a>
               </div>
