@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ModalDismissReasons, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 
@@ -38,10 +38,10 @@ export class HomeComponent implements OnInit {
   focus5;
   // Forms 
 
-  enrollForm: FormGroup;
-  rechargeForm: FormGroup;
-  changeModeForm: FormGroup;
-  getBalanceForm: FormGroup
+  enrollForm: UntypedFormGroup;
+  rechargeForm: UntypedFormGroup;
+  changeModeForm: UntypedFormGroup;
+  getBalanceForm: UntypedFormGroup
   submitted = false;
   loading = false;
   // imei: any;
@@ -67,7 +67,7 @@ export class HomeComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private toastr: ToastrService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private modalService: NgbModal,
   ) { }
 

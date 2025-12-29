@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 // import { ToastrService } from 'ngx-toastr';
 import { first } from 'rxjs/operators';
@@ -15,7 +15,7 @@ import { AuthenticationService } from 'src/app/Core/Services/authentication.serv
 export class LoginComponent implements OnInit {
   focus;
   focus1;
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   loading = false;
   submitted = false;
   // returnUrl: string;
@@ -24,7 +24,7 @@ export class LoginComponent implements OnInit {
   status = "on";
 
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private auth: AuthenticationService,
     // private toastr: ToastrService
     private http: HttpClient

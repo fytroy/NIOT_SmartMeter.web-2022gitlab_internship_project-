@@ -4,7 +4,7 @@ import { IMqttMessage } from 'ngx-mqtt';
 import { DevicemqttService } from 'src/app/Core/Services/devicemqtt.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { ToastrModule, ToastrService } from 'ngx-toastr';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ModalDismissReasons, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { switchMap } from 'rxjs/operators';
 
@@ -35,10 +35,10 @@ export class DashboardComponent implements OnInit {
   focus5;
   // Forms 
 
-  turnOnorOffForm: FormGroup;
-  rechargeForm: FormGroup;
-  changeModeForm: FormGroup;
-  getBalanceForm: FormGroup
+  turnOnorOffForm: UntypedFormGroup;
+  rechargeForm: UntypedFormGroup;
+  changeModeForm: UntypedFormGroup;
+  getBalanceForm: UntypedFormGroup
   submitted = false;
   loading = false;
   // imei: any;
@@ -64,7 +64,7 @@ export class DashboardComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private toastr: ToastrService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private modalService: NgbModal,
 
 
